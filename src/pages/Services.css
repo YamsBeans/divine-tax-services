@@ -1,0 +1,120 @@
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.services-card-icon { font-size: 2.25rem; margin-bottom: 16px; }
+
+.services-card-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+
+.services-card-desc {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+  margin-bottom: 20px;
+}
+
+.services-card-details {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+}
+
+.services-card-details li {
+  font-size: 0.825rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.services-check {
+  color: var(--gold);
+  font-weight: 800;
+  font-size: 0.75rem;
+}
+
+/* ─── Pricing ────────────────────────────────────────────── */
+
+.services-pricing {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.services-pricing-cards {
+  display: flex;
+  gap: 16px;
+}
+
+.services-price-card {
+  flex: 1;
+  background: var(--bg);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px 20px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.services-price-card--featured {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: #fff;
+  transform: scale(1.05);
+}
+
+.services-price-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-bottom: 4px;
+}
+
+.services-price-card--featured .services-price-label {
+  color: #8899aa;
+}
+
+.services-price-value {
+  font-size: 2.25rem;
+  font-weight: 900;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+
+.services-price-card--featured .services-price-value {
+  color: var(--gold);
+}
+
+.services-price-type {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.services-price-card--featured .services-price-type {
+  color: #b8c4d4;
+}
+
+@media (max-width: 768px) {
+  .services-grid { grid-template-columns: 1fr; }
+  .services-pricing { grid-template-columns: 1fr; }
+  .services-pricing-cards { flex-direction: column; }
+  .services-price-card--featured { transform: none; }
+}
+
+@media (max-width: 1024px) {
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+}

@@ -1,0 +1,159 @@
+.faq-inner {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 48px;
+  align-items: start;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--border);
+}
+
+.faq-item:last-child {
+  border-bottom: none;
+}
+
+.faq-question {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+  text-align: left;
+  background: var(--bg);
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--navy);
+  line-height: 1.4;
+  transition: background var(--transition);
+}
+
+.faq-question:hover {
+  background: var(--bg-alt);
+}
+
+.faq-item--open .faq-question {
+  background: var(--bg-alt);
+}
+
+.faq-chevron {
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: var(--gold);
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.faq-answer {
+  padding: 0 24px 20px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.75;
+  background: var(--bg-alt);
+}
+
+/* ─── Sidebar ────────────────────────────────────────────── */
+
+.faq-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: sticky;
+  top: 88px;
+}
+
+.faq-cta-card {
+  text-align: center;
+}
+
+.faq-cta-icon {
+  font-size: 2.5rem;
+  margin-bottom: 12px;
+}
+
+.faq-cta-card h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.faq-cta-card p {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.faq-cta-btn {
+  width: 100%;
+  justify-content: center;
+}
+
+.faq-hours-card h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 16px;
+}
+
+.faq-hours-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.faq-hours-list li {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.faq-hours-note {
+  font-size: 0.775rem;
+  color: var(--text-light);
+  line-height: 1.5;
+  font-style: italic;
+}
+
+@media (max-width: 900px) {
+  .faq-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .faq-sidebar {
+    position: static;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .faq-sidebar {
+    grid-template-columns: 1fr;
+  }
+
+  .faq-question {
+    padding: 16px 18px;
+    font-size: 0.875rem;
+  }
+
+  .faq-answer {
+    padding: 0 18px 16px;
+  }
+}

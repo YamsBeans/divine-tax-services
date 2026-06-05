@@ -1,0 +1,41 @@
+import { Link } from 'react-router-dom'
+
+export default function Footer() {
+  const year = new Date().getFullYear()
+
+  return (
+    <footer className="footer">
+      <div className="footer-inner">
+        <div>
+          <div className="footer-brand-name">Divine Tax Services</div>
+          <p className="footer-brand-tagline">
+            Trusted tax preparation and planning for individuals and businesses.
+            Your financial peace of mind is our priority.
+          </p>
+        </div>
+
+        <div>
+          <div className="footer-heading">Quick Links</div>
+          <ul className="footer-links">
+            <li><Link to="/">Home</Link></li>
+            <li><Link to="/about">About</Link></li>
+            <li><Link to="/services">Services</Link></li>
+            <li><Link to="/faq">FAQ</Link></li>
+            <li><Link to="/contact">Contact</Link></li>
+          </ul>
+        </div>
+
+        <div>
+          <div className="footer-heading">Contact</div>
+          <div className="footer-contact-item">📞 (555) 000-0000</div>
+          <div className="footer-contact-item">✉️ info@divinetaxservices.com</div>
+          <div className="footer-contact-item">📍 Your City, State</div>
+          <div className="footer-contact-item">🕐 Mon–Sat: 9am – 6pm</div>
+        </div>
+      </div>
+
+      <hr className="footer-divider" />
+      <p className="footer-bottom">© {year} Divine Tax Services. All rights reserved.</p>
+    </footer>
+  )
+}
