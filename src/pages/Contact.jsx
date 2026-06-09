@@ -1,4 +1,6 @@
-import { useState } from 'react'
+import { useState, Fragment } from 'react'
+import { businessHours } from '../siteConfig'
+import Seo from '../components/Seo'
 import './Contact.css'
 
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xpqerbea'
@@ -33,6 +35,10 @@ export default function Contact() {
 
   return (
     <div>
+      <Seo
+        title="Contact Us"
+        description="Get in touch with Divine Tax Services for a free consultation. Professional tax preparation and planning for individuals and businesses."
+      />
       <div className="page-hero">
         <p className="page-hero-label">Reach Out</p>
         <h1>Contact Us</h1>
@@ -174,9 +180,12 @@ export default function Contact() {
               <div>
                 <div className="contact-info-label">Office Hours</div>
                 <div className="contact-info-value">
-                  Mon–Fri: 9am – 6pm<br />
-                  Saturday: 10am – 4pm<br />
-                  Sunday: Closed
+                  {businessHours.map(({ days, time }, i) => (
+                    <Fragment key={days}>
+                      {days}: {time}
+                      {i < businessHours.length - 1 && <br />}
+                    </Fragment>
+                  ))}
                 </div>
               </div>
             </div>

@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { businessHours } from '../siteConfig'
+import Seo from '../components/Seo'
 import './FAQ.css'
 
 const faqs = [
@@ -61,6 +63,10 @@ function FAQItem({ q, a }) {
 export default function FAQ() {
   return (
     <div>
+      <Seo
+        title="Frequently Asked Questions"
+        description="Answers about tax preparation pricing, required documents, filing deadlines, audits, and working with Divine Tax Services."
+      />
       <div className="page-hero">
         <p className="page-hero-label">Common Questions</p>
         <h1>Frequently Asked Questions</h1>
@@ -86,9 +92,9 @@ export default function FAQ() {
             <div className="card faq-hours-card">
               <h3>Office Hours</h3>
               <ul className="faq-hours-list">
-                <li><span>Mon – Fri</span><span>9am – 6pm</span></li>
-                <li><span>Saturday</span><span>10am – 4pm</span></li>
-                <li><span>Sunday</span><span>Closed</span></li>
+                {businessHours.map(({ days, time }) => (
+                  <li key={days}><span>{days}</span><span>{time}</span></li>
+                ))}
               </ul>
               <p className="faq-hours-note">Extended hours available during tax season (Jan–Apr).</p>
             </div>

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { businessHours } from '../siteConfig'
 
 export default function Footer() {
   const year = new Date().getFullYear()
@@ -30,7 +31,10 @@ export default function Footer() {
           <div className="footer-contact-item">📞 (555) 000-0000</div>
           <div className="footer-contact-item">✉️ info@divinetaxservices.com</div>
           <div className="footer-contact-item">📍 Your City, State</div>
-          <div className="footer-contact-item">🕐 Mon–Sat: 9am – 6pm</div>
+          <div className="footer-contact-item">🕐 Office Hours</div>
+          {businessHours.map(({ days, time }) => (
+            <div key={days} className="footer-contact-item">{days}: {time}</div>
+          ))}
         </div>
       </div>
 

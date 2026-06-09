@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import Seo from '../components/Seo'
 import './Services.css'
 
 const services = [
@@ -43,6 +44,10 @@ const services = [
 export default function Services() {
   return (
     <div>
+      <Seo
+        title="Our Services"
+        description="Individual and business tax preparation, self-employed filings, tax planning, bookkeeping, and IRS representation — all with transparent flat-rate pricing."
+      />
       <div className="page-hero">
         <p className="page-hero-label">What We Offer</p>
         <h1>Our Services</h1>

@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom'
+import Seo from '../components/Seo'
 
 export default function NotFound() {
   return (
     <div>
+      <Seo title="Page Not Found" noIndex />
       <div className="page-hero">
         <p className="page-hero-label">404</p>
         <h1>Page Not Found</h1>

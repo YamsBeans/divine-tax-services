@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import Seo from '../components/Seo'
 import './About.css'
 
 const values = [
@@ -11,6 +12,10 @@ const values = [
 export default function About() {
   return (
     <div>
+      <Seo
+        title="About Us"
+        description="Meet Divine Tax Services — a trusted local tax professional with over 10 years of experience helping individuals and businesses navigate the tax system."
+      />
       <div className="page-hero">
         <p className="page-hero-label">Our Story</p>
         <h1>About Divine Tax Services</h1>

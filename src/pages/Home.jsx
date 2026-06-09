@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import Seo from '../components/Seo'
 import './Home.css'
 
 const stats = [
@@ -29,6 +30,10 @@ const featuredServices = [
 export default function Home() {
   return (
     <div className="home">
+      <Seo
+        title="Professional Tax Preparation & Planning"
+        description="Affordable, professional tax preparation and planning for individuals and businesses. We make tax season simple — free consultations and no hidden fees."
+      />
       {/* ─── Hero ─── */}
       <section className="home-hero">
         <div className="home-hero-inner">
