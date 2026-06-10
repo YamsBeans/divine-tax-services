@@ -44,7 +44,7 @@ export default function About() {
             </p>
           </div>
           <div className="about-story-image">
-            <div className="about-image-placeholder">
+            <div className="about-image-placeholder" aria-hidden="true">
               <span>👩‍💼</span>
               <p>Your Tax Professional</p>
               <small>Photo coming soon</small>
@@ -61,7 +61,7 @@ export default function About() {
           <div className="about-values-grid">
             {values.map(({ icon, title, desc }) => (
               <div key={title} className="card about-value-card">
-                <div className="about-value-icon">{icon}</div>
+                <div className="about-value-icon" aria-hidden="true">{icon}</div>
                 <h3 className="about-value-title">{title}</h3>
                 <p className="about-value-desc">{desc}</p>
               </div>
@@ -83,28 +83,28 @@ export default function About() {
           </div>
           <ul className="about-cred-list">
             <li className="about-cred-item">
-              <span className="about-cred-check">✓</span>
+              <span className="about-cred-check" aria-hidden="true">✓</span>
               <div>
                 <strong>IRS Certified Tax Professional</strong>
                 <p>Licensed to prepare federal and state tax returns</p>
               </div>
             </li>
             <li className="about-cred-item">
-              <span className="about-cred-check">✓</span>
+              <span className="about-cred-check" aria-hidden="true">✓</span>
               <div>
                 <strong>Annual Tax Law Updates</strong>
                 <p>Continuing education to stay current with changing tax codes</p>
               </div>
             </li>
             <li className="about-cred-item">
-              <span className="about-cred-check">✓</span>
+              <span className="about-cred-check" aria-hidden="true">✓</span>
               <div>
                 <strong>E-File Authorized</strong>
                 <p>Fast, secure electronic filing for faster refunds</p>
               </div>
             </li>
             <li className="about-cred-item">
-              <span className="about-cred-check">✓</span>
+              <span className="about-cred-check" aria-hidden="true">✓</span>
               <div>
                 <strong>10+ Years of Experience</strong>
                 <p>Serving individuals and businesses in the local community</p>

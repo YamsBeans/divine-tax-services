@@ -1,0 +1,30 @@
+# SPA fallback for Apache (Hostinger shared/Premium/Business hosting).
+# Serves index.html for any path that isn't a real file, so React Router
+# can handle deep links and refreshes (e.g. /services, /contact).
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Leave real files and directories alone (JS, CSS, images, favicon…)
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Everything else → index.html
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+# Optional: gzip text assets for faster loads
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+</IfModule>
+
+# Optional: cache hashed build assets aggressively (filenames change per build)
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  # index.html must NOT be cached long, or users get stale asset references
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>

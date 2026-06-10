@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useId } from 'react'
 import { Link } from 'react-router-dom'
 import { businessHours } from '../siteConfig'
 import Seo from '../components/Seo'
@@ -49,13 +49,19 @@ const faqs = [
 
 function FAQItem({ q, a }) {
   const [open, setOpen] = useState(false)
+  const panelId = useId()
   return (
     <div className={`faq-item${open ? ' faq-item--open' : ''}`}>
-      <button className="faq-question" onClick={() => setOpen(o => !o)}>
+      <button
+        className="faq-question"
+        onClick={() => setOpen(o => !o)}
+        aria-expanded={open}
+        aria-controls={panelId}
+      >
         <span>{q}</span>
-        <span className="faq-chevron">{open ? '−' : '+'}</span>
+        <span className="faq-chevron" aria-hidden="true">{open ? '−' : '+'}</span>
       </button>
-      {open && <div className="faq-answer">{a}</div>}
+      {open && <div className="faq-answer" id={panelId} role="region">{a}</div>}
     </div>
   )
 }
@@ -83,7 +89,7 @@ export default function FAQ() {
 
           <div className="faq-sidebar">
             <div className="card faq-cta-card">
-              <div className="faq-cta-icon">💬</div>
+              <div className="faq-cta-icon" aria-hidden="true">💬</div>
               <h3>Still have questions?</h3>
               <p>We are happy to answer any questions you have before you commit to working with us.</p>
               <Link to="/contact" className="btn-primary faq-cta-btn">Contact Us</Link>

@@ -76,7 +76,7 @@ export default function Home() {
           <div className="home-services-grid">
             {featuredServices.map(({ icon, title, desc }) => (
               <div key={title} className="card home-service-card">
-                <div className="home-service-icon">{icon}</div>
+                <div className="home-service-icon" aria-hidden="true">{icon}</div>
                 <h3 className="home-service-title">{title}</h3>
                 <p className="home-service-desc">{desc}</p>
               </div>
@@ -100,18 +100,18 @@ export default function Home() {
               and provide personalized attention every step of the way.
             </p>
             <ul className="home-why-list">
-              <li>✓ IRS-certified tax professionals</li>
-              <li>✓ Year-round support — not just tax season</li>
-              <li>✓ Maximum refund guaranteed</li>
-              <li>✓ Transparent, flat-rate pricing</li>
-              <li>✓ Secure and confidential handling of your documents</li>
+              <li><span aria-hidden="true">✓</span> IRS-certified tax professionals</li>
+              <li><span aria-hidden="true">✓</span> Year-round support — not just tax season</li>
+              <li><span aria-hidden="true">✓</span> Maximum refund guaranteed</li>
+              <li><span aria-hidden="true">✓</span> Transparent, flat-rate pricing</li>
+              <li><span aria-hidden="true">✓</span> Secure and confidential handling of your documents</li>
             </ul>
             <Link to="/about" className="btn-primary" style={{ marginTop: '32px' }}>
               Learn About Us →
             </Link>
           </div>
           <div className="home-why-image">
-            <div className="home-why-placeholder">
+            <div className="home-why-placeholder" aria-hidden="true">
               <span>📑</span>
               <p>Professional & Reliable</p>
             </div>

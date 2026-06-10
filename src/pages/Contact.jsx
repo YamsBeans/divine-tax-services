@@ -54,7 +54,7 @@ export default function Contact() {
 
             {status === 'success' ? (
               <div className="contact-success">
-                <div className="contact-success-icon">✅</div>
+                <div className="contact-success-icon" aria-hidden="true">✅</div>
                 <h3>Message Sent!</h3>
                 <p>Thank you for reaching out. We will get back to you within one business day.</p>
                 <button className="btn-primary" onClick={() => setStatus('idle')}>Send Another Message</button>
@@ -63,26 +63,30 @@ export default function Contact() {
               <form className="contact-form" onSubmit={handleSubmit}>
                 <div className="contact-form-row">
                   <div className="contact-field">
-                    <label className="contact-label">Full Name *</label>
+                    <label className="contact-label" htmlFor="contact-name">Full Name *</label>
                     <input
+                      id="contact-name"
                       className="contact-input"
                       type="text"
                       name="name"
                       value={form.name}
                       onChange={handleChange}
                       placeholder="Jane Smith"
+                      autoComplete="name"
                       required
                     />
                   </div>
                   <div className="contact-field">
-                    <label className="contact-label">Email Address *</label>
+                    <label className="contact-label" htmlFor="contact-email">Email Address *</label>
                     <input
+                      id="contact-email"
                       className="contact-input"
                       type="email"
                       name="email"
                       value={form.email}
                       onChange={handleChange}
                       placeholder="jane@example.com"
+                      autoComplete="email"
                       required
                     />
                   </div>
@@ -90,19 +94,22 @@ export default function Contact() {
 
                 <div className="contact-form-row">
                   <div className="contact-field">
-                    <label className="contact-label">Phone Number</label>
+                    <label className="contact-label" htmlFor="contact-phone">Phone Number</label>
                     <input
+                      id="contact-phone"
                       className="contact-input"
                       type="tel"
                       name="phone"
                       value={form.phone}
                       onChange={handleChange}
                       placeholder="(555) 000-0000"
+                      autoComplete="tel"
                     />
                   </div>
                   <div className="contact-field">
-                    <label className="contact-label">Service Needed</label>
+                    <label className="contact-label" htmlFor="contact-service">Service Needed</label>
                     <select
+                      id="contact-service"
                       className="contact-input contact-select"
                       name="service"
                       value={form.service}
@@ -121,8 +128,9 @@ export default function Contact() {
                 </div>
 
                 <div className="contact-field">
-                  <label className="contact-label">Message *</label>
+                  <label className="contact-label" htmlFor="contact-message">Message *</label>
                   <textarea
+                    id="contact-message"
                     className="contact-input contact-textarea"
                     name="message"
                     value={form.message}
@@ -132,6 +140,17 @@ export default function Contact() {
                     rows={5}
                   />
                 </div>
+
+                {/* Honeypot: hidden from humans; bots that fill it are silently
+                    discarded by Formspree. Not part of form state on purpose. */}
+                <input
+                  type="text"
+                  name="_gotcha"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }}
+                />
 
                 {status === 'error' && (
                   <p className="contact-error">Something went wrong. Please try again or call us directly.</p>
@@ -150,7 +169,7 @@ export default function Contact() {
             <h2 className="section-title" style={{ marginBottom: '28px' }}>Get in Touch</h2>
 
             <div className="contact-info-item">
-              <div className="contact-info-icon">📞</div>
+              <div className="contact-info-icon" aria-hidden="true">📞</div>
               <div>
                 <div className="contact-info-label">Phone</div>
                 <a href="tel:+15550000000" className="contact-info-value">(555) 000-0000</a>
@@ -158,7 +177,7 @@ export default function Contact() {
             </div>
 
             <div className="contact-info-item">
-              <div className="contact-info-icon">✉️</div>
+              <div className="contact-info-icon" aria-hidden="true">✉️</div>
               <div>
                 <div className="contact-info-label">Email</div>
                 <a href="mailto:info@divinetaxservices.com" className="contact-info-value">
@@ -168,7 +187,7 @@ export default function Contact() {
             </div>
 
             <div className="contact-info-item">
-              <div className="contact-info-icon">📍</div>
+              <div className="contact-info-icon" aria-hidden="true">📍</div>
               <div>
                 <div className="contact-info-label">Location</div>
                 <div className="contact-info-value">Your City, State 00000</div>
@@ -176,7 +195,7 @@ export default function Contact() {
             </div>
 
             <div className="contact-info-item">
-              <div className="contact-info-icon">🕐</div>
+              <div className="contact-info-icon" aria-hidden="true">🕐</div>
               <div>
                 <div className="contact-info-label">Office Hours</div>
                 <div className="contact-info-value">

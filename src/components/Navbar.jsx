@@ -4,11 +4,22 @@ import { NavLink, Link } from 'react-router-dom'
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
 
+  // Navigation closes the menu via each link's onClick (see below). Closing
+  // here too is handled by the resize effect and those handlers — no route
+  // effect needed (avoids setState-in-effect cascades).
+
+  // Close the menu once the viewport grows back to desktop width.
   useEffect(() => {
-    const close = () => setMenuOpen(false)
+    const close = () => { if (window.innerWidth > 768) setMenuOpen(false) }
     window.addEventListener('resize', close)
     return () => window.removeEventListener('resize', close)
   }, [])
+
+  // Lock background scroll while the mobile menu overlay is open.
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? 'hidden' : ''
+    return () => { document.body.style.overflow = '' }
+  }, [menuOpen])
 
   const links = [
     { to: '/', label: 'Home' },
@@ -25,7 +36,7 @@ export default function Navbar() {
           <span className="navbar-logo-sub">Professional Tax Preparation</span>
         </Link>
 
-        <ul className={`navbar-links${menuOpen ? ' open' : ''}`}>
+        <ul id="navbar-menu" className={`navbar-links${menuOpen ? ' open' : ''}`}>
           {links.map(({ to, label }) => (
             <li key={to}>
               <NavLink
@@ -49,6 +60,8 @@ export default function Navbar() {
           className={`navbar-hamburger${menuOpen ? ' open' : ''}`}
           onClick={() => setMenuOpen(o => !o)}
           aria-label="Toggle navigation"
+          aria-expanded={menuOpen}
+          aria-controls="navbar-menu"
         >
           <span />
           <span />

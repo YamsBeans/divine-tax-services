@@ -53,3 +53,46 @@ button {
   border: none;
   background: none;
 }
+
+/* ─── Accessibility ───────────────────────────────────────── */
+
+/* Visible keyboard-focus ring. :focus-visible keeps mouse clicks clean
+   while still showing focus for keyboard and other non-pointer input. */
+:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Gold ring on dark navy surfaces, where a navy outline would be invisible. */
+.btn-primary:focus-visible,
+.navbar-cta:focus-visible {
+  outline-color: var(--gold);
+}
+
+/* Skip link: off-screen until focused, then pinned above the sticky navbar. */
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 200;
+  padding: 10px 16px;
+  background: var(--navy);
+  color: #fff;
+  border-radius: var(--radius);
+  font-weight: 600;
+  transform: translateY(-150%);
+  transition: transform var(--transition);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

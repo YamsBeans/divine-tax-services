@@ -59,13 +59,13 @@ export default function Services() {
           <div className="services-grid">
             {services.map(({ icon, title, desc, details }) => (
               <div key={title} className="card services-card">
-                <div className="services-card-icon">{icon}</div>
+                <div className="services-card-icon" aria-hidden="true">{icon}</div>
                 <h3 className="services-card-title">{title}</h3>
                 <p className="services-card-desc">{desc}</p>
                 <ul className="services-card-details">
                   {details.map(d => (
                     <li key={d}>
-                      <span className="services-check">✓</span> {d}
+                      <span className="services-check" aria-hidden="true">✓</span> {d}
                     </li>
                   ))}
                 </ul>

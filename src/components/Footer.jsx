@@ -28,10 +28,10 @@ export default function Footer() {
 
         <div>
           <div className="footer-heading">Contact</div>
-          <div className="footer-contact-item">📞 (555) 000-0000</div>
-          <div className="footer-contact-item">✉️ info@divinetaxservices.com</div>
-          <div className="footer-contact-item">📍 Your City, State</div>
-          <div className="footer-contact-item">🕐 Office Hours</div>
+          <div className="footer-contact-item"><span aria-hidden="true">📞</span> (555) 000-0000</div>
+          <div className="footer-contact-item"><span aria-hidden="true">✉️</span> info@divinetaxservices.com</div>
+          <div className="footer-contact-item"><span aria-hidden="true">📍</span> Your City, State</div>
+          <div className="footer-contact-item"><span aria-hidden="true">🕐</span> Office Hours</div>
           {businessHours.map(({ days, time }) => (
             <div key={days} className="footer-contact-item">{days}: {time}</div>
           ))}
