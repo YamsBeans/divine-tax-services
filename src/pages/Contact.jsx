@@ -1,5 +1,5 @@
 import { useState, Fragment } from 'react'
-import { businessHours } from '../siteConfig'
+import { contact, businessHours } from '../siteConfig'
 import Seo from '../components/Seo'
 import './Contact.css'
 
@@ -172,7 +172,7 @@ export default function Contact() {
               <div className="contact-info-icon" aria-hidden="true">📞</div>
               <div>
                 <div className="contact-info-label">Phone</div>
-                <a href="tel:+17187730034" className="contact-info-value">(718) 773-0034</a>
+                <a href={contact.phoneHref} className="contact-info-value">{contact.phone}</a>
               </div>
             </div>
 
@@ -180,8 +180,8 @@ export default function Contact() {
               <div className="contact-info-icon" aria-hidden="true">✉️</div>
               <div>
                 <div className="contact-info-label">Email</div>
-                <a href="mailto:info@divinetaxservices.com" className="contact-info-value">
-                  info@divinetaxservices.com
+                <a href={contact.emailHref} className="contact-info-value">
+                  {contact.email}
                 </a>
               </div>
             </div>
@@ -190,7 +190,7 @@ export default function Contact() {
               <div className="contact-info-icon" aria-hidden="true">📍</div>
               <div>
                 <div className="contact-info-label">Location</div>
-                <div className="contact-info-value">Brooklyn, NY 11203</div>
+                <div className="contact-info-value">{contact.location}</div>
               </div>
             </div>
 
