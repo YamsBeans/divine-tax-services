@@ -1,0 +1,41 @@
+name: Deploy to Hostinger
+
+# Builds the site and uploads dist/ to Hostinger over FTP on every push to
+# main. Also runnable manually from the Actions tab (workflow_dispatch).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Deploy via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          # Upload the BUILT output, not the source.
+          local-dir: ./dist/
+          # The FTP user (u294794792.divinetaxes.com) is scoped/chrooted to the
+          # divinetaxes.com folder, so its root already IS that domain. The web
+          # root is just public_html here. (This scoped account also can't touch
+          # the other site on the plan, securesignnotary.com — safer.)
+          server-dir: /public_html/
