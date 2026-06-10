@@ -172,7 +172,7 @@ export default function Contact() {
               <div className="contact-info-icon" aria-hidden="true">📞</div>
               <div>
                 <div className="contact-info-label">Phone</div>
-                <a href="tel:+15550000000" className="contact-info-value">(555) 000-0000</a>
+                <a href="tel:+17187730034" className="contact-info-value">(718) 773-0034</a>
               </div>
             </div>
 
@@ -190,7 +190,7 @@ export default function Contact() {
               <div className="contact-info-icon" aria-hidden="true">📍</div>
               <div>
                 <div className="contact-info-label">Location</div>
-                <div className="contact-info-value">Your City, State 00000</div>
+                <div className="contact-info-value">Brooklyn, NY 11203</div>
               </div>
             </div>
 
