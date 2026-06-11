@@ -37,7 +37,7 @@
 
 .about-value-card { text-align: center; }
 .about-value-icon { font-size: 2rem; margin-bottom: 12px; }
-.about-value-title { font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+.about-value-title { font-size: 1rem; font-weight: 700; color: var(--heading); margin-bottom: 8px; }
 .about-value-desc { font-size: 0.875rem; color: var(--text-muted); line-height: 1.6; }
 
 .about-credentials {
@@ -65,7 +65,7 @@
   width: 28px;
   height: 28px;
   background: var(--gold);
-  color: var(--navy-dark);
+  color: var(--on-accent);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -79,7 +79,7 @@
 .about-cred-item strong {
   display: block;
   font-weight: 700;
-  color: var(--navy);
+  color: var(--heading);
   margin-bottom: 4px;
 }
 

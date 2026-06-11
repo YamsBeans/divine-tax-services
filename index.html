@@ -4,6 +4,23 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Apply saved theme before paint to avoid a flash of the wrong theme.
+         Mirrors the keys used by ThemeSwitcher.jsx. -->
+    <script>
+      (function () {
+        try {
+          var el = document.documentElement;
+          var palette = localStorage.getItem('dts-palette') || 'classic';
+          var mode = localStorage.getItem('dts-mode');
+          if (!mode) {
+            mode = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          }
+          el.setAttribute('data-palette', palette);
+          el.setAttribute('data-mode', mode);
+        } catch (e) {}
+      })();
+    </script>
     <!-- Per-route <title> & <meta name="description"> are set by <Seo>
          (src/components/Seo.jsx), which React 19 hoists into <head>.
          Intentionally no static <title>/description here: React does NOT dedupe

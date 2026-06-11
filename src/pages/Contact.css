@@ -28,7 +28,7 @@
 .contact-label {
   font-size: 0.825rem;
   font-weight: 600;
-  color: var(--navy);
+  color: var(--heading);
   letter-spacing: 0.02em;
 }
 
@@ -39,14 +39,14 @@
   font-size: 0.9rem;
   font-family: inherit;
   color: var(--text);
-  background: var(--bg);
+  background: var(--card-bg);
   transition: border-color var(--transition), box-shadow var(--transition);
   outline: none;
 }
 
 .contact-input:focus {
-  border-color: var(--navy);
-  box-shadow: 0 0 0 3px rgba(26, 46, 74, 0.08);
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 14%, transparent);
 }
 
 .contact-select {
@@ -102,7 +102,7 @@
 .contact-success h3 {
   font-size: 1.25rem;
   font-weight: 700;
-  color: var(--navy);
+  color: var(--heading);
 }
 
 .contact-success p {
@@ -165,7 +165,7 @@
 }
 
 a.contact-info-value {
-  color: var(--navy);
+  color: var(--heading);
   transition: color var(--transition);
 }
 
@@ -176,8 +176,8 @@ a.contact-info-value:hover {
 .contact-note {
   margin-top: 24px;
   padding: 16px;
-  background: rgba(201, 168, 76, 0.1);
-  border: 1px solid rgba(201, 168, 76, 0.3);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
   border-radius: var(--radius);
   font-size: 0.825rem;
   color: var(--text-muted);
@@ -185,7 +185,7 @@ a.contact-info-value:hover {
 }
 
 .contact-note strong {
-  color: var(--navy);
+  color: var(--heading);
 }
 
 @media (max-width: 900px) {

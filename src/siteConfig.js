@@ -10,7 +10,7 @@ export const contact = {
 }
 
 export const businessHours = [
-  { days: 'Mon – Fri', time: '9am – 6pm' },
-  { days: 'Saturday', time: '10am – 4pm' },
+  { days: 'Mon – Fri', time: '10am – 7pm' },
+  { days: 'Saturday', time: '10am – 5pm' },
   { days: 'Sunday', time: 'Closed' },
 ]

@@ -9,7 +9,7 @@
 .services-card-title {
   font-size: 1.05rem;
   font-weight: 700;
-  color: var(--navy);
+  color: var(--heading);
   margin-bottom: 10px;
 }
 
@@ -59,7 +59,7 @@
 
 .services-price-card {
   flex: 1;
-  background: var(--bg);
+  background: var(--card-bg);
   border: 2px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 28px 20px;
@@ -90,7 +90,7 @@
 .services-price-value {
   font-size: 2.25rem;
   font-weight: 900;
-  color: var(--navy);
+  color: var(--heading);
   margin-bottom: 4px;
 }
 
