@@ -38,6 +38,12 @@ jobs:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
+          # Hostinger supports explicit FTPS on port 21 — encrypted and more
+          # reliable than plain FTP (which can hang with a "control socket"
+          # timeout). Give the handshake extra headroom too.
+          protocol: ftps
+          port: 21
+          timeout: 60000
           # Upload the BUILT output, not the source.
           local-dir: ./dist/
           # The FTP user (u294794792.divinetaxes.com) is scoped/chrooted to the
