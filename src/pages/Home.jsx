@@ -123,8 +123,8 @@ export default function Home() {
       <section className="home-cta-banner">
         <div className="home-cta-inner">
           <h2>Ready to get your taxes done right?</h2>
-          <p>Contact us today — consultations are always free.</p>
-          <Link to="/contact" className="btn-primary home-cta-btn">Schedule a Consultation →</Link>
+          <p>Pick a time that works for you — appointments are free.</p>
+          <Link to="/book" className="btn-primary home-cta-btn">Book an Appointment →</Link>
         </div>
       </section>
     </div>
