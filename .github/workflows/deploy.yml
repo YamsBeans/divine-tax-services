@@ -25,6 +25,12 @@ jobs:
 
       - name: Build
         run: npm run build
+        env:
+          # Vite inlines these into the bundle at build time. The anon key is a
+          # public key (protected by Storage RLS), but keeping both in GitHub
+          # secrets avoids hardcoding them in the repo.
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
 
       - name: Deploy via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5

@@ -41,8 +41,64 @@ src/
 │  ├─ Seo.jsx          Per-page <title>/<meta> (React 19 hoists into <head>)
 │  ├─ ScrollToTop.jsx  Resets scroll on route change
 │  └─ ThemeSwitcher.jsx Floating palette + light/dark control
-└─ pages/              Home, About, Services, FAQ, Contact, NotFound (+ .css each)
+└─ pages/              Home, About, Services, FAQ, Contact, Book, Upload,
+                       NotFound (+ .css each)
 ```
+
+### Booking & document upload
+
+- **Book** (`/book`) is a self-contained scheduling widget: clients pick a date
+  from a calendar, choose a 30-min slot, and enter their details. Open slots are
+  generated from `bookingHours` / `slotMinutes` in [`src/siteConfig.js`](src/siteConfig.js)
+  (keep those in sync with `businessHours`). Past dates, Sundays, and already-passed
+  slots are disabled automatically.
+- **Upload** (`/upload`) is a drag-and-drop document portal with client-side type/size
+  validation (`.pdf`, images, Word, Excel; 25 MB/file, 15 files). Files are uploaded to a
+  **private Supabase Storage bucket** (see setup below); after they land, the office is
+  notified by email via Formspree (text only, so it works on Formspree's free plan).
+- **Book** submits through the same Formspree endpoint as the contact form, tagged with a
+  distinct `_subject` so requests are easy to triage.
+
+### Supabase setup (document uploads)
+
+The upload portal needs a Supabase project. Until it's configured the page shows a
+"storage isn't connected" notice and uploads are disabled.
+
+1. **Create a project** at [supabase.com](https://supabase.com) (free tier is fine).
+2. **Create a Storage bucket** named `client-documents`. Leave it **Private** — these
+   files contain PII (W-2s, SSNs) and must not be publicly readable.
+3. **Add a Row Level Security policy** so anonymous website visitors can upload but not
+   read or list. In the SQL editor:
+
+   ```sql
+   create policy "Anonymous document uploads"
+     on storage.objects for insert
+     to anon
+     with check (bucket_id = 'client-documents');
+   ```
+
+   Do **not** add a `select` policy for `anon` — that keeps uploaded files unreadable from
+   the browser. Staff download documents from the Supabase dashboard.
+4. **Get your keys** under Project Settings → API: the *Project URL* and the *anon public*
+   key. Copy `.env.example` to `.env` and fill them in:
+
+   ```bash
+   cp .env.example .env   # then edit VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY
+   ```
+5. **For deploys**, add the same two values as GitHub repository secrets
+   (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`) — the deploy workflow injects them into
+   the build.
+
+> The anon key is a *public* key designed to ship in the browser bundle; access is gated by
+> the RLS policy above, not by hiding the key.
+
+#### Handing the project off to the client
+
+Set everything up under your own Supabase account now. When the site is finished, transfer
+ownership via **Project Settings → General → Transfer project** into the client's
+organization (or add them as an org Owner and remove yourself). The Project URL and anon key
+**don't change on transfer**, so the live site keeps working with no code change or redeploy
+— just move the GitHub secrets if the repo also changes hands.
 
 ## Editing content
 

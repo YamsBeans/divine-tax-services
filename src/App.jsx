@@ -10,6 +10,8 @@ import About from './pages/About'
 import Services from './pages/Services'
 import FAQ from './pages/FAQ'
 import Contact from './pages/Contact'
+import Book from './pages/Book'
+import Upload from './pages/Upload'
 import NotFound from './pages/NotFound'
 
 export default function App() {
@@ -25,6 +27,8 @@ export default function App() {
           <Route path="/services" element={<Services />} />
           <Route path="/faq" element={<FAQ />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/book" element={<Book />} />
+          <Route path="/upload" element={<Upload />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

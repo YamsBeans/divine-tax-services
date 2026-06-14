@@ -25,7 +25,9 @@ export default function Navbar() {
     { to: '/', label: 'Home' },
     { to: '/about', label: 'About' },
     { to: '/services', label: 'Services' },
+    { to: '/upload', label: 'Upload Docs' },
     { to: '/faq', label: 'FAQ' },
+    { to: '/contact', label: 'Contact' },
   ]
 
   return (
@@ -50,8 +52,8 @@ export default function Navbar() {
             </li>
           ))}
           <li>
-            <NavLink to="/contact" className="navbar-cta" onClick={() => setMenuOpen(false)}>
-              Get in Touch
+            <NavLink to="/book" className="navbar-cta" onClick={() => setMenuOpen(false)}>
+              Book Appointment
             </NavLink>
           </li>
         </ul>

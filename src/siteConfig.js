@@ -14,3 +14,23 @@ export const businessHours = [
   { days: 'Saturday', time: '10am – 5pm' },
   { days: 'Sunday', time: 'Closed' },
 ]
+
+// Bookable consultation hours by weekday (0 = Sun … 6 = Sat), as
+// [openHour, closeHour] in 24-hour local time, or null when closed.
+// Keep this in sync with `businessHours` above — the booking widget
+// (src/pages/Book.jsx) reads from here to generate open time slots.
+export const bookingHours = {
+  0: null,        // Sunday — closed
+  1: [10, 19],    // Mon – Fri, 10am – 7pm
+  2: [10, 19],
+  3: [10, 19],
+  4: [10, 19],
+  5: [10, 19],
+  6: [10, 17],    // Saturday, 10am – 5pm
+}
+
+// Length of a single consultation slot, in minutes.
+export const slotMinutes = 30
+
+// How far ahead clients may book, in days.
+export const bookingWindowDays = 60
