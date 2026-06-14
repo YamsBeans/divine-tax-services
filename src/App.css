@@ -336,87 +336,37 @@
   }
 }
 
-/* ─── Theme switcher (floating) ──────────────────────────── */
-
-.theme-switcher {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  z-index: 200;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 10px;
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  box-shadow: var(--shadow-lg);
-}
-
-.theme-switcher-label {
-  font-size: 0.7rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--text-light);
-  padding-left: 6px;
-}
-
-.theme-switcher-palettes {
-  display: flex;
-  gap: 4px;
-}
-
-.theme-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  transition: background var(--transition), color var(--transition);
-}
-
-.theme-chip:hover { color: var(--heading); }
-
-.theme-chip.is-active {
-  background: var(--bg-alt);
-  color: var(--heading);
-}
-
-.theme-dot {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  border: 1px solid rgba(0, 0, 0, 0.15);
-}
-
-/* Fixed preview swatches — show each palette regardless of the active theme */
-.theme-dot--classic { background: linear-gradient(135deg, #1a2e4a 0 50%, #c9a84c 50% 100%); }
-.theme-dot--patriot { background: linear-gradient(135deg, #1e40af 0 50%, #dc2626 50% 100%); }
+/* ─── Dark-mode toggle (floating button) ─────────────────── */
 
 .theme-mode-toggle {
-  width: 34px;
-  height: 34px;
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 200;
+  width: 40px;
+  height: 40px;
   display: grid;
   place-items: center;
   border-radius: 50%;
-  font-size: 0.95rem;
-  background: var(--bg-alt);
-  transition: background var(--transition);
+  font-size: 1.05rem;
+  line-height: 1;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+  transition: background var(--transition), transform var(--transition);
 }
 
-.theme-mode-toggle:hover { background: var(--border); }
+.theme-mode-toggle:hover {
+  background: var(--bg-alt);
+  transform: translateY(-2px);
+}
 
 @media (max-width: 600px) {
-  .theme-switcher {
-    bottom: 12px;
-    right: 12px;
-    gap: 6px;
-    padding: 6px 8px;
+  .theme-mode-toggle {
+    bottom: 16px;
+    right: 16px;
+    width: 36px;
+    height: 36px;
+    font-size: 1rem;
   }
-  .theme-switcher-label { display: none; }
-  .theme-chip { padding: 6px 9px; font-size: 0.75rem; }
 }
