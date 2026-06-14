@@ -1,5 +1,5 @@
 import { useState, Fragment } from 'react'
-import { contact, businessHours } from '../siteConfig'
+import { contact, businessHours, locations } from '../siteConfig'
 import Seo from '../components/Seo'
 import './Contact.css'
 
@@ -169,14 +169,6 @@ export default function Contact() {
             <h2 className="section-title" style={{ marginBottom: '28px' }}>Get in Touch</h2>
 
             <div className="contact-info-item">
-              <div className="contact-info-icon" aria-hidden="true">📞</div>
-              <div>
-                <div className="contact-info-label">Phone</div>
-                <a href={contact.phoneHref} className="contact-info-value">{contact.phone}</a>
-              </div>
-            </div>
-
-            <div className="contact-info-item">
               <div className="contact-info-icon" aria-hidden="true">✉️</div>
               <div>
                 <div className="contact-info-label">Email</div>
@@ -186,13 +178,25 @@ export default function Contact() {
               </div>
             </div>
 
-            <div className="contact-info-item">
-              <div className="contact-info-icon" aria-hidden="true">📍</div>
-              <div>
-                <div className="contact-info-label">Location</div>
-                <div className="contact-info-value">{contact.location}</div>
+            {locations.map(({ label, address, mapsHref, phone, phoneHref }) => (
+              <div key={label} className="contact-info-item">
+                <div className="contact-info-icon" aria-hidden="true">📍</div>
+                <div>
+                  <div className="contact-info-label">{label}</div>
+                  <a
+                    href={mapsHref}
+                    className="contact-info-value"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {address}
+                  </a>
+                  <div className="contact-info-value">
+                    <a href={phoneHref}>{phone}</a>
+                  </div>
+                </div>
               </div>
-            </div>
+            ))}
 
             <div className="contact-info-item">
               <div className="contact-info-icon" aria-hidden="true">🕐</div>
