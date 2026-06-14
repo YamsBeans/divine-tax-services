@@ -79,13 +79,37 @@ The upload portal needs a Supabase project. Until it's configured the page shows
 
    Do **not** add a `select` policy for `anon` — that keeps uploaded files unreadable from
    the browser. Staff download documents from the Supabase dashboard.
-4. **Get your keys** under Project Settings → API: the *Project URL* and the *anon public*
+4. **Create the `submissions` table** so each upload is logged (name, email, file list,
+   timestamp) for easy tracking. In the SQL editor:
+
+   ```sql
+   create table public.submissions (
+     id             uuid primary key default gen_random_uuid(),
+     created_at     timestamptz not null default now(),
+     name           text not null,
+     email          text not null,
+     storage_folder text not null,
+     file_paths     text[] not null
+   );
+
+   alter table public.submissions enable row level security;
+
+   -- Visitors may record a submission, but cannot read anyone's:
+   create policy "Anonymous can insert submissions"
+     on public.submissions for insert
+     to anon
+     with check (true);
+   ```
+
+   Like the bucket, there's no `select` policy for `anon` — staff view submissions in the
+   dashboard (Table Editor).
+5. **Get your keys** under Project Settings → API: the *Project URL* and the *anon public*
    key. Copy `.env.example` to `.env` and fill them in:
 
    ```bash
    cp .env.example .env   # then edit VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY
    ```
-5. **For deploys**, add the same two values as GitHub repository secrets
+6. **For deploys**, add the same two values as GitHub repository secrets
    (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`) — the deploy workflow injects them into
    the build.
 

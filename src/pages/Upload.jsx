@@ -129,6 +129,16 @@ export default function Upload() {
         setProgress(Math.round(((i + 1) / files.length) * 100))
       }
 
+      // Record the submission for easy tracking in the dashboard. Non-fatal:
+      // the files are already stored, so a logging failure shouldn't error out.
+      const { error: insertError } = await supabase.from('submissions').insert({
+        name: info.name,
+        email: info.email,
+        storage_folder: folder,
+        file_paths: uploaded,
+      })
+      if (insertError) console.warn('Could not record submission:', insertError)
+
       // Notify the office. A failed notification shouldn't fail the upload —
       // the files are already safely stored — so swallow any error here.
       await fetch(FORMSPREE_ENDPOINT, {
