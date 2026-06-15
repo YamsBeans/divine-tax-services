@@ -5,8 +5,8 @@ export const contact = {
   // Generic fallback used in booking/upload flows — points to Utica Ave.
   phone: '(718) 773-0034',
   phoneHref: 'tel:+17187730034',
-  email: 'info@divinetaxservices.com',
-  emailHref: 'mailto:info@divinetaxservices.com',
+  email: 'info@divinetaxes.com',
+  emailHref: 'mailto:info@divinetaxes.com',
 }
 
 export const locations = [
