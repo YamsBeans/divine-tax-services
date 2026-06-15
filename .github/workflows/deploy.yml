@@ -1,7 +1,7 @@
 name: Deploy to Hostinger
 
-# Builds the site and uploads dist/ to Hostinger over FTP on every push to
-# main. Also runnable manually from the Actions tab (workflow_dispatch).
+# Builds the site and uploads dist/ to Hostinger over SSH (rsync) on every
+# push to main. Also runnable manually from the Actions tab (workflow_dispatch).
 on:
   push:
     branches: [main]
@@ -32,22 +32,19 @@ jobs:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
 
-      - name: Deploy via FTP
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+      - name: Deploy via SSH (rsync)
+        uses: easingthemes/ssh-deploy@v5.1.0
         with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          # Hostinger supports explicit FTPS on port 21 — encrypted and more
-          # reliable than plain FTP (which can hang with a "control socket"
-          # timeout). Give the handshake extra headroom too.
-          protocol: ftps
-          port: 21
-          timeout: 60000
-          # Upload the BUILT output, not the source.
-          local-dir: ./dist/
-          # The FTP user (u294794792.divinetaxes.com) is scoped/chrooted to the
-          # divinetaxes.com folder, so its root already IS that domain. The web
-          # root is just public_html here. (This scoped account also can't touch
-          # the other site on the plan, securesignnotary.com — safer.)
-          server-dir: /public_html/
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          REMOTE_HOST: ${{ secrets.SSH_HOST }}
+          REMOTE_USER: ${{ secrets.SSH_USER }}
+          REMOTE_PORT: ${{ secrets.SSH_PORT }}
+          # Upload the BUILT output (trailing slash = copy CONTENTS of dist/).
+          SOURCE: "dist/"
+          # divinetaxes.com's web root. Confirmed via File Manager: every site on
+          # this plan lives under ~/domains/<domain>/, so the docroot is here.
+          # (The SSH user logs into HOME, so this full path is required — unlike
+          # the old scoped FTP account that was chrooted into this folder.)
+          TARGET: "domains/divinetaxes.com/public_html/"
+          # Default rsync args (no --delete) so we never risk wiping the target.
+          # Add "--delete" later if you want stale build assets pruned.
