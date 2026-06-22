@@ -12,21 +12,13 @@
   margin-top: 16px;
 }
 
-.about-image-placeholder {
-  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+.about-image {
+  width: 100%;
+  height: auto;
   border-radius: var(--radius-lg);
-  aspect-ratio: 3/4;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  color: #fff;
-  gap: 12px;
+  box-shadow: var(--shadow-lg);
+  display: block;
 }
-
-.about-image-placeholder span { font-size: 5rem; }
-.about-image-placeholder p { font-size: 1.1rem; font-weight: 600; }
-.about-image-placeholder small { font-size: 0.8rem; opacity: 0.6; }
 
 .about-values-grid {
   display: grid;
@@ -93,7 +85,7 @@
   .about-story {
     grid-template-columns: 1fr;
   }
-  .about-story-image { display: none; }
+  .about-story-image { max-width: 300px; margin: 0 auto; }
   .about-values-grid { grid-template-columns: 1fr 1fr; }
   .about-credentials { grid-template-columns: 1fr; }
 }

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import Seo from '../components/Seo'
+import felixHeadshot from '../images/Felix_Headshot.png'
 import './About.css'
 
 const values = [
@@ -44,11 +45,13 @@ export default function About() {
             </p>
           </div>
           <div className="about-story-image">
-            <div className="about-image-placeholder" aria-hidden="true">
-              <span>👩‍💼</span>
-              <p>Your Tax Professional</p>
-              <small>Photo coming soon</small>
-            </div>
+            <img
+              src={felixHeadshot}
+              alt="Felix, your tax professional at Divine Tax Services"
+              className="about-image"
+              width="701"
+              height="707"
+            />
           </div>
         </div>
       </section>
