@@ -108,11 +108,17 @@ export default function Upload() {
     setErrorMsg('')
     setProgress(0)
 
-    // One folder per submission keeps each client's batch together and avoids
-    // filename collisions between submissions.
-    const stamp = new Date().toISOString().slice(0, 10)
-    const slug = info.name.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'client'
-    const folder = `${stamp}_${slug}_${Math.random().toString(36).slice(2, 8)}`
+    // Group every client's documents under their OWN folder, keyed by email
+    // (unique + stable per client). Within it, a dated sub-folder per submission
+    // keeps repeat visits separate and avoids filename collisions. Supabase
+    // "folders" are just path prefixes, so this nested path creates the
+    // structure automatically:  <email>/<date>_<name>/<file>
+    const clientKey =
+      info.email.trim().toLowerCase().replace(/[^a-z0-9._-]/g, '-').replace(/^-+|-+$/g, '') || 'unknown-client'
+    const nameSlug =
+      info.name.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'client'
+    const stamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-') // 2026-06-22-14-30
+    const folder = `${clientKey}/${stamp}_${nameSlug}`
 
     const uploaded = []
     try {
