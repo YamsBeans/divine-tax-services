@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import Seo from '../components/Seo'
-import felixHeadshot from '../images/Felix_Headshot.png'
+import felixHeadshot from '../images/Felix_Headshot.webp'
 import './About.css'
 
 const values = [
