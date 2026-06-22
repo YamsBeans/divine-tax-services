@@ -1,7 +1,30 @@
 import { Link } from 'react-router-dom'
 import Seo from '../components/Seo'
+import ProfessionalsCarousel from '../components/ProfessionalsCarousel'
+import { locations } from '../siteConfig'
 import felixHeadshot from '../images/Felix_Headshot.webp'
+import happyHeadshot from '../images/Happy_Headshot.webp'
 import './About.css'
+
+const [rutland, utica] = locations
+
+// TODO: confirm names, office assignments, and add Mom's headshot.
+const professionals = [
+  {
+    name: 'Felix',                 // TODO: confirm full name
+    title: 'Tax Professional',
+    photo: felixHeadshot,
+    initials: 'F',
+    location: utica,               // TODO: confirm which office
+  },
+  {
+    name: 'Happy',                 // TODO: confirm full name
+    title: 'Tax Professional',
+    photo: happyHeadshot,
+    initials: 'H',
+    location: rutland,             // TODO: confirm which office
+  },
+]
 
 const values = [
   { icon: '🤝', title: 'Integrity', desc: 'We handle your financial information with the highest level of care and honesty.' },
@@ -45,13 +68,7 @@ export default function About() {
             </p>
           </div>
           <div className="about-story-image">
-            <img
-              src={felixHeadshot}
-              alt="Felix, your tax professional at Divine Tax Services"
-              className="about-image"
-              width="701"
-              height="707"
-            />
+            <ProfessionalsCarousel items={professionals} />
           </div>
         </div>
       </section>
