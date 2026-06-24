@@ -47,6 +47,50 @@
   color: var(--heading);
 }
 
+/* ─── Step 1 wrapper + location chooser ────────────────────── */
+
+.book-step1 {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.book-locations {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.book-location {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  text-align: left;
+  padding: 16px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card-bg);
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.book-location:hover { border-color: var(--navy-light); }
+
+.book-location.is-selected {
+  border-color: var(--navy);
+  background: color-mix(in srgb, var(--navy) 6%, var(--card-bg));
+}
+
+.book-location-icon { font-size: 1.1rem; line-height: 1.4; }
+
+.book-location-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.book-location-name { font-size: 0.9rem; font-weight: 700; color: var(--heading); }
+.book-location-addr { font-size: 0.8rem; color: var(--text-muted); line-height: 1.4; }
+
 /* ─── Date + time layout ───────────────────────────────────── */
 
 .book-datetime {
@@ -265,6 +309,12 @@
   color: var(--heading);
 }
 
+.book-summary-loc {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
 .book-change {
   margin-left: auto;
   font-size: 0.8rem;
@@ -389,6 +439,11 @@
   border-radius: 999px;
 }
 
+.book-success-where {
+  font-weight: 600;
+  margin-top: -2px;
+}
+
 .book-success p {
   font-size: 0.9rem;
   color: var(--text-muted);
@@ -409,6 +464,9 @@
   .book-datetime {
     grid-template-columns: 1fr;
     gap: 28px;
+  }
+  .book-locations {
+    grid-template-columns: 1fr;
   }
   .book-slots {
     grid-template-columns: repeat(3, 1fr);

@@ -1,0 +1,106 @@
+.pro-carousel {
+  position: relative;
+}
+
+.pro-carousel-viewport {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  touch-action: pan-y;            /* let the page scroll vertically; we capture horizontal swipes */
+}
+
+.pro-carousel-track {
+  display: flex;
+  transition: transform 0.35s ease;
+}
+
+.pro-slide {
+  min-width: 100%;
+  margin: 0;
+  position: relative;
+}
+
+.pro-photo {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+}
+
+.pro-photo--placeholder {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--brand) 0%, var(--brand-light) 100%);
+  color: #fff;
+  font-size: 3.5rem;
+  font-weight: 800;
+}
+
+.pro-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 20px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0));
+  color: #fff;
+}
+
+.pro-name { font-size: 1.2rem; font-weight: 800; line-height: 1.2; }
+.pro-title { font-size: 0.85rem; opacity: 0.9; margin-top: 2px; }
+
+.pro-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.82rem;
+  margin-top: 8px;
+  color: #fff;
+  opacity: 0.9;
+}
+
+.pro-location:hover { opacity: 1; text-decoration: underline; }
+
+/* Prev / next arrows — bare, semi-transparent glyphs over the photo */
+.pro-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 2.25rem;
+  line-height: 1;
+  opacity: 0.65;
+  /* shadow keeps the white arrows legible over light areas of a photo */
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+  transition: opacity var(--transition);
+}
+
+.pro-nav:hover { opacity: 1; }
+.pro-nav--prev { left: 6px; }
+.pro-nav--next { right: 6px; }
+
+/* Dots */
+.pro-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.pro-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--border);
+  transition: background var(--transition), transform var(--transition);
+}
+
+.pro-dot.is-active {
+  background: var(--brand);
+  transform: scale(1.3);
+}
