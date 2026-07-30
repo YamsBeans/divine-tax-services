@@ -12,7 +12,7 @@ per-page SEO, and an automated deploy pipeline to Hostinger.
 - **Vite 8** (dev server + build)
 - Plain CSS with **CSS custom properties** for theming (no UI framework)
 - **Formspree** for the contact form (no backend)
-- **GitHub Actions → Hostinger (FTP)** for deployment
+- **GitHub Actions → Hostinger (SSH/rsync)** for deployment
 
 ## Getting started
 
@@ -159,15 +159,18 @@ palette buttons from `ThemeSwitcher.jsx` (keep the dark-mode toggle).
 ## Deployment
 
 Pushing to `main` triggers [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml),
-which builds the site and uploads `dist/` to Hostinger over FTP.
+which builds the site and uploads `dist/` to Hostinger over SSH (rsync).
 
 **Required GitHub repository secrets** (Settings → Secrets and variables → Actions):
 
-| Secret         | Value                          |
-| -------------- | ------------------------------ |
-| `FTP_SERVER`   | Hostinger FTP host / IP        |
-| `FTP_USERNAME` | FTP account username           |
-| `FTP_PASSWORD` | FTP account password           |
+| Secret                   | Value                                          |
+| ------------------------ | ---------------------------------------------- |
+| `SSH_PRIVATE_KEY`        | Private key whose public half is in Hostinger's SSH keys |
+| `SSH_HOST`               | Hostinger SSH host / IP                        |
+| `SSH_USER`               | Hostinger SSH username                         |
+| `SSH_PORT`               | Hostinger SSH port (usually `65002`)           |
+| `VITE_SUPABASE_URL`      | Supabase project URL (see Supabase setup above) |
+| `VITE_SUPABASE_ANON_KEY` | Supabase anon public key                       |
 
 Notes:
 
