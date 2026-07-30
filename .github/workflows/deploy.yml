@@ -7,6 +7,12 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# Least privilege: this job only ever reads the repo. Never add a
+# `pull_request` / `pull_request_target` trigger here — on a public repo that
+# would hand SSH_PRIVATE_KEY to anyone who opens a PR.
+permissions:
+  contents: read
+
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
@@ -33,7 +39,11 @@ jobs:
           VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
 
       - name: Deploy via SSH (rsync)
-        uses: easingthemes/ssh-deploy@v5.1.0
+        # Pinned to the v5.1.0 commit SHA, not the tag. This step receives the
+        # production SSH private key, and a tag is mutable — pinning means a
+        # compromised upstream account can't repoint v5.1.0 at malicious code
+        # and exfiltrate the key. To upgrade: look up the new release's SHA.
+        uses: easingthemes/ssh-deploy@ece05a22752e524363164bfb2f69a5ba4f8ded0d # v5.1.0
         with:
           SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
           REMOTE_HOST: ${{ secrets.SSH_HOST }}
