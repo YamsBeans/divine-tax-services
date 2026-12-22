@@ -56,6 +56,9 @@ function slotsForDate(date) {
   return slots
 }
 
+// Single office — shown on the page and included in the booking email.
+const office = locations[0]
+
 export default function Book() {
   const today = useMemo(() => atMidnight(new Date()), [])
   const maxDate = useMemo(() => {
@@ -68,11 +71,8 @@ export default function Book() {
   const [selectedDate, setSelectedDate] = useState(null)
   const [selectedTime, setSelectedTime] = useState(null) // minutes from midnight
   const [step, setStep] = useState('datetime') // datetime | details | success
-  const [locationIdx, setLocationIdx] = useState(0)
   const [form, setForm] = useState({ name: '', email: '', phone: '', service: CONSULTATION_TYPES[0], notes: '' })
   const [status, setStatus] = useState('idle') // idle | loading | error
-
-  const selectedLocation = locations[locationIdx]
 
   const slots = useMemo(() => {
     if (!selectedDate) return []
@@ -125,8 +125,8 @@ export default function Book() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
-          _subject: `New consultation booking — ${selectedLocation.label} — ${appointment}`,
-          location: `${selectedLocation.label} — ${selectedLocation.address}`,
+          _subject: `New consultation booking — ${office.label} — ${appointment}`,
+          location: `${office.label} — ${office.address}`,
           appointment,
           name: form.name,
           email: form.email,
@@ -149,7 +149,6 @@ export default function Book() {
   function resetAll() {
     setSelectedDate(null)
     setSelectedTime(null)
-    setLocationIdx(0)
     setForm({ name: '', email: '', phone: '', service: CONSULTATION_TYPES[0], notes: '' })
     setStatus('idle')
     setStep('datetime')
@@ -179,11 +178,11 @@ export default function Book() {
               <div className="book-success-icon" aria-hidden="true">📅</div>
               <h2>Appointment Requested!</h2>
               <p className="book-success-when">{appointmentLabel}</p>
-              <p className="book-success-where"><span aria-hidden="true">📍</span> {selectedLocation.label} — {selectedLocation.address}</p>
+              <p className="book-success-where"><span aria-hidden="true">📍</span> {office.label} — {office.address}</p>
               <p>
                 Thanks, {form.name.split(' ')[0] || 'there'}. We've received your request and will
                 confirm by email or phone within one business day. If you need to reach us sooner,
-                call <a href={selectedLocation.phoneHref}>{selectedLocation.phone.trim()}</a>.
+                call <a href={office.phoneHref}>{office.phone.trim()}</a>.
               </p>
               <button className="btn-primary" onClick={resetAll}>Book Another Appointment</button>
             </div>
@@ -201,23 +200,13 @@ export default function Book() {
 
               {step === 'datetime' && (
                 <div className="book-step1">
-                  {/* ─── Location chooser ─── */}
-                  <div className="book-locations" role="group" aria-label="Choose a location">
-                    {locations.map((loc, i) => (
-                      <button
-                        key={loc.label}
-                        type="button"
-                        className={`book-location${locationIdx === i ? ' is-selected' : ''}`}
-                        aria-pressed={locationIdx === i}
-                        onClick={() => setLocationIdx(i)}
-                      >
-                        <span className="book-location-icon" aria-hidden="true">📍</span>
-                        <span className="book-location-text">
-                          <span className="book-location-name">{loc.label}</span>
-                          <span className="book-location-addr">{loc.address}</span>
-                        </span>
-                      </button>
-                    ))}
+                  {/* ─── Office location ─── */}
+                  <div className="book-location">
+                    <span className="book-location-icon" aria-hidden="true">📍</span>
+                    <span className="book-location-text">
+                      <span className="book-location-name">{office.label}</span>
+                      <span className="book-location-addr">{office.address}</span>
+                    </span>
                   </div>
 
                   <div className="book-datetime">
@@ -324,7 +313,7 @@ export default function Book() {
                     <div>
                       <div className="book-summary-label">Selected time</div>
                       <div className="book-summary-when">{appointmentLabel}</div>
-                      <div className="book-summary-loc"><span aria-hidden="true">📍</span> {selectedLocation.label}</div>
+                      <div className="book-summary-loc"><span aria-hidden="true">📍</span> {office.label}</div>
                     </div>
                     <button type="button" className="book-change" onClick={() => setStep('datetime')}>
                       Change

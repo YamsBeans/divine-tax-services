@@ -47,7 +47,7 @@
   color: var(--heading);
 }
 
-/* ─── Step 1 wrapper + location chooser ────────────────────── */
+/* ─── Step 1 wrapper + office location ────────────────────── */
 
 .book-step1 {
   display: flex;
@@ -55,29 +55,14 @@
   gap: 28px;
 }
 
-.book-locations {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
 .book-location {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  text-align: left;
   padding: 16px;
-  border: 2px solid var(--border);
+  border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   background: var(--card-bg);
-  transition: border-color var(--transition), background var(--transition);
-}
-
-.book-location:hover { border-color: var(--navy-light); }
-
-.book-location.is-selected {
-  border-color: var(--navy);
-  background: color-mix(in srgb, var(--navy) 6%, var(--card-bg));
 }
 
 .book-location-icon { font-size: 1.1rem; line-height: 1.4; }
@@ -464,9 +449,6 @@
   .book-datetime {
     grid-template-columns: 1fr;
     gap: 28px;
-  }
-  .book-locations {
-    grid-template-columns: 1fr;
   }
   .book-slots {
     grid-template-columns: repeat(3, 1fr);

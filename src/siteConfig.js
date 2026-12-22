@@ -2,7 +2,6 @@
 // Update here — the Footer, Contact, and FAQ pages all read from this.
 
 export const contact = {
-  // Generic fallback used in booking/upload flows — points to Utica Ave.
   phone: '(718) 773-0034',
   phoneHref: 'tel:+17187730034',
   email: 'info@divinetaxes.com',
@@ -10,13 +9,6 @@ export const contact = {
 }
 
 export const locations = [
-  {
-    label: 'Rutland Rd — Brooklyn',
-    address: '1007 Rutland Rd, Brooklyn, NY 11212',
-    mapsHref: 'https://maps.google.com/?q=1007+Rutland+Rd+Brooklyn+NY+11212',
-    phone: ' (347) 422-1083',
-    phoneHref: 'tel:+13474221083',
-  },
   {
     label: 'Utica Ave — Brooklyn',
     address: '744B Utica Ave, Brooklyn, NY 11203',
